@@ -50,7 +50,9 @@ export const useWorld = ({ story, reducedMotion }: UseWorldOptions) => {
     }
 
     load().catch(() => {
-      if (!cancelled) setStatus('unsupported')
+      if (cancelled) return
+      story.release()
+      setStatus('unsupported')
     })
 
     return () => {

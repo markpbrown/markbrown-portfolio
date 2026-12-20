@@ -15,7 +15,15 @@ import {
 import type { PerspectiveCamera } from 'three'
 
 const ROWS = 320
-const MIN_PIXEL = 2
+const MIN_COLUMNS = 260
+const WHOLE_PIXEL = 2
+
+const choosePixel = (width: number, height: number) => {
+  const wanted = Math.min(height / ROWS, width / MIN_COLUMNS)
+  if (wanted >= WHOLE_PIXEL) return Math.round(wanted)
+  const density = window.devicePixelRatio
+  return Math.max(1, Math.round(wanted * density)) / density
+}
 
 const vertexShader = `
 varying vec2 vUv;
@@ -107,7 +115,7 @@ export const createPixelPipeline = (canvas: HTMLCanvasElement, camera: Perspecti
   screen.add(quad)
 
   const resize = (width: number, height: number) => {
-    const pixel = Math.max(MIN_PIXEL, Math.round(height / ROWS))
+    const pixel = choosePixel(width, height)
     const columns = Math.ceil(width / pixel)
     const rows = Math.ceil(height / pixel)
     renderer.setSize(columns, rows, false)

@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import type { ScenePlacement, SceneProps } from './types'
 
 const staged =
-  'invisible fixed z-10 opacity-0 transition-[opacity,visibility,translate,scale] duration-600 ease-settle data-[open=true]:visible data-[open=true]:opacity-100 motion-reduce:transition-none'
+  'invisible fixed z-10 opacity-0 transition-[opacity,visibility,translate,scale] duration-200 ease-settle data-[open=true]:visible data-[open=true]:duration-500 data-[open=true]:opacity-100 motion-reduce:transition-none'
 
 const panel =
   'text-panel-fluid tall:inset-x-3 tall:bottom-[calc(14px+env(safe-area-inset-bottom))] tall:translate-y-8 tall:data-[open=true]:translate-y-0 wide:top-1/2 wide:-translate-y-[46%] wide:data-[open=true]:translate-x-0'

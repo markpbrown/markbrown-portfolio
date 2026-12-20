@@ -49,10 +49,6 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  html.lenis {
-    height: auto;
-  }
-
   body {
     overflow-x: hidden;
     color: var(--color-paper);

@@ -25,7 +25,7 @@ import type { Frame, Lens, SceneState, Viewport, World, WorldOptions } from './t
 const SEED = 11
 const MIN_FRAME_TIME = 10.5
 const MAX_DELTA = 0.05
-const SMALL_VIEWPORT = 800
+const SHADOW_DETAIL = 1024
 
 export const createWorld = ({ elements, reducedMotion }: WorldOptions): World => {
   const { stage, safeArea, canvas, perspective, panels } = elements
@@ -41,7 +41,7 @@ export const createWorld = ({ elements, reducedMotion }: WorldOptions): World =>
   const character = createCharacter()
   const chair = createChair()
   const guitarStand = createGuitarStand()
-  const lights = createLights(window.innerWidth < SMALL_VIEWPORT ? 512 : 1024)
+  const lights = createLights(SHADOW_DETAIL)
   scene.add(
     room.root,
     createDesk(),
