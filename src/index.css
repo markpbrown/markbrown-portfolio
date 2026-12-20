@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+@custom-variant tall (@media (max-aspect-ratio: 4/5));
+@custom-variant wide (@media not (max-aspect-ratio: 4/5));
+@custom-variant short (@media (max-height: 500px) and (min-aspect-ratio: 4/5));
+@custom-variant compact (@container (max-width: 700px));
+@custom-variant roomy (@container (min-height: 640px) and (orientation: portrait));
+@custom-variant snug (@container (max-height: 639px) and (orientation: portrait));
+@custom-variant tiny (@media (max-aspect-ratio: 4/5) and (max-height: 620px));
+
+@font-face {
+  font-family: 'Jersey 10';
+  src: url('./assets/fonts/jersey-10-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('./assets/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+  --color-paper: #f6f1e3;
+  --color-ink: #12151c;
+  --color-night: rgb(14 18 26 / 0.9);
+  --color-lamp: #ffb347;
+  --color-rust: #b4452d;
+  --color-screen: #111a24;
+  --color-screen-bar: #070c12;
+  --color-frost: #e8eef4;
+  --color-sky: #7fd0ff;
+  --color-mint: #8ff0b0;
+  --font-display: 'Jersey 10', sans-serif;
+  --font-sans: 'Schibsted Grotesk', sans-serif;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.lenis {
+    height: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    color: var(--color-paper);
+    line-height: 1.55;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-lamp);
+    outline-offset: 3px;
+  }
+}
+
+@utility type-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.85;
+}
+
+@utility type-label {
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+@utility notch {
+  --notch: 8px;
+  clip-path: polygon(
+    0 var(--notch),
+    var(--notch) var(--notch),
+    var(--notch) 0,
+    calc(100% - var(--notch)) 0,
+    calc(100% - var(--notch)) var(--notch),
+    100% var(--notch),
+    100% calc(100% - var(--notch)),
+    calc(100% - var(--notch)) calc(100% - var(--notch)),
+    calc(100% - var(--notch)) 100%,
+    var(--notch) 100%,
+    var(--notch) calc(100% - var(--notch)),
+    0 calc(100% - var(--notch))
+  );
+}
+
+@utility speech-tail {
+  clip-path: polygon(
+    0 0,
+    25% 0,
+    25% 25%,
+    50% 25%,
+    50% 50%,
+    75% 50%,
+    75% 75%,
+    100% 75%,
+    100% 100%,
+    0 100%
+  );
+
+  @media (max-aspect-ratio: 4/5) {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 28%,
+      76% 28%,
+      76% 52%,
+      52% 52%,
+      52% 76%,
+      28% 76%,
+      28% 100%,
+      0 100%
+    );
+  }
+}
+
+@utility text-bubble-fluid {
+  font-size: clamp(11px, min(1.25vw, 2vh), 20px);
+
+  @media (max-aspect-ratio: 4/5) {
+    font-size: clamp(13px, min(4.1vw, 2vh), 26px);
+  }
+}
+
+@utility text-panel-fluid {
+  font-size: clamp(13px, min(1.4vw, 2.2vh), 20px);
+
+  @media (max-height: 500px) and (min-aspect-ratio: 4/5) {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  @media (max-aspect-ratio: 4/5) {
+    font-size: clamp(14px, min(4.1vw, 1.9vh), 22px);
+  }
+
+  @media (max-aspect-ratio: 4/5) and (max-height: 620px) {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}

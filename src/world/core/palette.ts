@@ -1,0 +1,17 @@
+export const palette = {
+  night: 0x0b0e15,
+  black: 0x14171f,
+  coal: 0x1a1e28,
+  slate: 0x232a3a,
+  bone: 0xd9d3c2,
+  key: 0xe6e8ee,
+  steel: 0x8b93a3,
+  rust: 0xb4452d,
+  rug: 0x7a3b3a,
+  rugTrim: 0xb9624a,
+  desk: 0xa86f45,
+  shelf: 0x8a5a3c,
+  grille: 0x6f6a5c,
+  neon: 0xff7a4d,
+  violet: 0x7a5cff,
+} as const
