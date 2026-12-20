@@ -1,8 +1,8 @@
 import type { Glide } from './types'
 
-const LEG_DURATIONS = [1500, 1200, 900, 1600, 1400]
-const SHORTEST = 450
-const KICK = 1.3
+const LEG_DURATIONS = [2200, 1800, 1300, 2400, 2000]
+const SHORTEST = 600
+const KICK = 1.6
 const FASTEST_START = 2.8
 
 const measureDuration = (from: number, to: number) => {

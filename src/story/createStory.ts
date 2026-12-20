@@ -3,8 +3,8 @@ import { createGlide, sampleGlide } from './glide'
 import { listenForGestures } from './listenForGestures'
 import type { Direction, FrameListener, Glide, Story, StorySnapshot } from './types'
 
-const JOURNEY_BASE = 1200
-const JOURNEY_PER_CHAPTER = 280
+const JOURNEY_BASE = 1600
+const JOURNEY_PER_CHAPTER = 340
 const PANEL_OPENS = 0.84
 const PANEL_REACH = 0.1
 const DRAG_REST = 160

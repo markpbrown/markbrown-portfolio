@@ -2,7 +2,7 @@ import type { Direction, GestureHandlers } from './types'
 
 const QUIET_GAP = 160
 const NEXT_GESTURE = 550
-const HELD_SCROLL = 1300
+const HELD_SCROLL = 1800
 const STILL_PUSHING = 0.8
 const LINE_HEIGHT = 33
 const WHEEL_TRAVEL = { onward: 6, turning: 20 }
